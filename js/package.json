@@ -2,7 +2,7 @@
   "name": "csl-js",
   "version": "1.0.0",
   "description": "",
-  "main": "csl.js",
+  "main": "index.js",
   "scripts": {
     "test": "vitest"
   },

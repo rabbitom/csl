@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { csl_decode, csl_encode, csl_util_parse_hex_string, csl_util_find_subarr } from './csl.js'
+import { csl_decode, csl_encode, csl_util_parse_hex_string, csl_util_find_subarr } from './codec.js'
 
 test('decode/encode number', () => {
     const cases = [

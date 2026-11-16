@@ -23,7 +23,7 @@ function ts_type_define(type) {
         if(type.attributes && type.attributes.length > 1) {
             if(type.attributes.find(a => a.name === undefined || a.type === undefined))
                 throw new Error("object with attribute of undefined name or type:" + JSON.stringify(type))
-            return `export type ${type.name} = {\n${type.attributes.map(a => `    ${a.name}: ${attributeType(a)}`).join('\n')}\n}`
+            return `export type ${type.name} = {\n${type.attributes.map(a => `    ${a.name}${a.optional ? '?' : ''}: ${attributeType(a)}`).join('\n')}\n}`
         }
     }
     else if(type.type === 'number') {

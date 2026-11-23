@@ -544,7 +544,7 @@ export function csl_util_parse_hex_string(str) {
 }
 
 export function csl_util_build_hex_string(arr, glue) {
-    return arr.map(n => n.toString(16).padStart(2, '0').toUpperCase()).join(glue || '')
+    return Array.from(arr).map(n => n.toString(16).padStart(2, '0').toUpperCase()).join(glue || '')
 }
 
 export function csl_util_find_subarr(arr, offset, subarr) {

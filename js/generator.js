@@ -16,6 +16,8 @@ function ts_type_define(type) {
             return unionType(a)
         else if(a.type === 'array')
             return arrayType(a)
+        else if(a.type === 'bytes')
+            return 'number[]'
         else
             return a.type;
     }

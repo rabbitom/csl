@@ -245,6 +245,33 @@ function csl_decode_bytes(data, offset, config) {
     return { value: data.slice(offset, offset + byteLength), byteLength }
 }
 
+function csl_encode_bytes(value, config) {
+    if(value instanceof Uint8Array || value instanceof Array) {
+        if(config.byteLength) {
+            if(value.length > config.byteLength)
+                throw new Error('Encoding failed: value too long', {
+                    cause: {
+                        value,
+                        config
+                    }
+                })
+            else if(value.length < config.byteLength) {
+                const arr = new Uint8Array(config.byteLength)
+                for(let i=0; i<value.length; i++)
+                    arr[i] = value[i]
+                return arr;
+            }
+        }
+        return new Uint8Array(value)
+    }
+    else
+        throw new Error('Encoding failed: value not instanceof Uint8Array or Array', {
+            cause: {
+                value
+            }
+        })
+}
+
 function check_boolean_config(config) {
     let { trueValue, falseValue, defaultValue } = config
     if(trueValue === undefined && falseValue === undefined && defaultValue === undefined) {
@@ -346,7 +373,7 @@ function csl_get_index_type(value, config) {
 function csl_decode_index(value, data, offset, config, types) { 
     const type = csl_get_index_type(value, config)
     if(type !== undefined)
-        return csl_decode(data, offset, type, types)
+        return csl_decode(data, offset, {...config, ...type}, types)
     if(!config.optional)
         throw new Error("csl decode index failed: index type not found")
     return { value: undefined, byteLength: 0 }
@@ -495,14 +522,7 @@ export function csl_encode(value, config, types) {
         case 'string':
             return csl_encode_string(value, config)
         case 'bytes':
-            if(value instanceof Uint8Array || value instanceof Array)
-                return new Uint8Array(value)
-            else
-                throw new Error('Encoding failed: value not instanceof Uint8Array or Array', {
-                    cause: {
-                        value
-                    }
-                })
+            return csl_encode_bytes(value, config)
         case 'boolean':
             return csl_encode_boolean(value, config)
         case 'bitmask':
